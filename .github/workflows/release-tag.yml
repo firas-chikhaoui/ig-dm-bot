@@ -1,0 +1,28 @@
+name: Release tag
+
+on:
+  push:
+    branches: [main]
+    paths: [VERSION]
+
+permissions:
+  contents: write
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Create tag from VERSION if missing
+        run: |
+          version="v$(tr -d '[:space:]' < VERSION)"
+          if git rev-parse -q --verify "refs/tags/$version" >/dev/null; then
+            echo "$version already exists"
+            exit 0
+          fi
+          git config user.name "Firas Chikhaoui"
+          git config user.email "firas-chikhaoui@users.noreply.github.com"
+          git tag -a "$version" -m "$version"
+          git push origin "$version"

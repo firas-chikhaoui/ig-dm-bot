@@ -433,12 +433,20 @@ rules.yaml       your reels, keywords and flows
 Caddyfile        HTTPS reverse proxy for production (docker compose --profile https)
 docker-compose.yml
 scripts/         accounts.py, list_media.py, refresh_token.py, simulate.py
+VERSION          current release (tagged automatically on main)
+.github/workflows/release-tag.yml  creates the v<VERSION> tag
 docs/            app-review.md (Meta App Review: permission texts, screencast script),
                  screenshots/
 tests/
 ```
 
-## Roadmap
+## Releases
+
+The version lives in `VERSION`. When a change to it lands on `main`, the
+`Release tag` workflow (`.github/workflows/release-tag.yml`) creates the matching
+`v<version>` tag on GitHub, unless that tag already exists.
+
+## Status
 
 - [x] Web dashboard to see stats, connected accounts and export emails
 - [x] Pause and resume accounts from the dashboard
